@@ -1,0 +1,15 @@
+name: Question
+description: The documentation didn't answer it
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: input
+    id: read
+    attributes:
+      label: What you have read
+      description: So that we can improve that page.

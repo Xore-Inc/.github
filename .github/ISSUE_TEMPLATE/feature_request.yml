@@ -1,0 +1,22 @@
+name: Idea or improvement
+description: Something missing or awkward
+labels: ["enhancement"]
+type: Feature
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or painful today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+  - type: checkboxes
+    id: outside
+    attributes:
+      label: Before you build it
+      options:
+        - label: I will wait for a maintainer's yes before I write code.

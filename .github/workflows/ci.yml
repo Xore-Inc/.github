@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
+  # Links break without a commit.
+  schedule:
+    - cron: "41 5 * * 1"
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gates:
+    uses: Xore-Inc/apiary-build/.github/workflows/reuse-gates.yml@e337a56837af92cc956524cab020d849ec7d48fd
+    permissions:
+      contents: read
+      pull-requests: read
+
+  main-green:
+    if: github.event_name == 'pull_request'
+    uses: Xore-Inc/apiary-build/.github/workflows/reuse-main-green.yml@e337a56837af92cc956524cab020d849ec7d48fd
+    permissions:
+      actions: read
+      contents: read
+    with:
+      workflows: ci.yml
+
+  checks:
+    name: Links, forms and starter workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Xore-Inc/apiary-build
+          ref: e337a56837af92cc956524cab020d849ec7d48fd
+          path: .apiary-build
+          persist-credentials: false
+      - name: Install the tools
+        run: |
+          .apiary-build/tools/install-lint.sh "$RUNNER_TEMP/lint"
+          echo "$RUNNER_TEMP/lint" >>"$GITHUB_PATH"
+          .apiary-build/tools/ci-retry.sh -- python3 -m pip install -q -r .github/requirements-ci.txt
+      - name: Starter workflows (actionlint)
+        run: actionlint -color workflow-templates/*.yml
+      - name: Forms, pins, pictures and links
+        run: python3 scripts/check.py
+
+  gate:
+    name: CI gate
+    needs: [gates, main-green, checks]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "gates, main-green, checks: $RESULTS"
+          case " $RESULTS " in *failure* | *cancelled*) exit 1 ;; esac

@@ -1,0 +1,32 @@
+name: Bug
+description: Something behaves wrongly
+labels: ["bug"]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is public. Remove credentials, tokens, your own addresses and domains before you paste.
+        A security problem does not belong here: go to the **Security** tab and report it privately.
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened
+      description: The exact error text, and where you saw it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it
+      description: Steps or commands someone else can run. "Seen once" is fine, say so.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit

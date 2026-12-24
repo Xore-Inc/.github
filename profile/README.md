@@ -9,12 +9,14 @@ APIARY stands for Automated Payload Intelligence & Attacker Response. It is open
 
 ## How it works
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xore-Inc/.github/main/profile/assets/how-it-works-dark.svg">
-  <img src="https://raw.githubusercontent.com/Xore-Inc/.github/main/profile/assets/how-it-works-light.svg" alt="A visitor reaches a public server, which passes the connection through a WireGuard tunnel to decoys on your own hardware. What they record is stored and grouped, captured files are analysed in a lab, and the dashboard shows the result." width="360">
+  <img src="https://raw.githubusercontent.com/Xore-Inc/.github/main/profile/assets/how-it-works-light.svg" alt="A visitor reaches a public server, which passes the connection through a WireGuard tunnel to decoys on your own hardware. What they record is stored and grouped, captured files are analysed in a lab, and the dashboard shows the result." width="320">
 </picture>
+</p>
 
-The decoys stand in for things such as a Linux server, a Windows file share, a remote desktop, a mail server or an industrial controller. The decoys are treated as already taken over: they hand over files and can't reach the database. Captured files never run on the servers, only in a sandbox. The [security model](https://github.com/Xore-Inc/APIARY/blob/main/docs/understand/security-model.md) says where each of these is enforced.
+The decoys stand in for things such as a Linux server, a Windows file share, a remote desktop, a mail server or an industrial controller. They are treated as already taken over: they hand over files and can't reach the database. Captured files never run on the servers, only in a sandbox. The [security model](https://github.com/Xore-Inc/APIARY/blob/main/docs/understand/security-model.md) says where each of these is enforced.
 
 ## Repositories
 

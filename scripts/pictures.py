@@ -58,22 +58,22 @@ def box(
     rule: str,
 ) -> str:
     out = [
-        f'<rect x="12" y="{y}" width="336" height="{height}" rx="10" fill="{fill}" stroke="{rule}"/>'
+        f'<rect x="8" y="{y}" width="304" height="{height}" rx="10" fill="{fill}" stroke="{rule}"/>'
     ]
     out.append(
-        f'<text x="180" y="{y + 23}" text-anchor="middle" font-size="15" font-weight="600" fill="{ink}">{title}</text>'
+        f'<text x="160" y="{y + 23}" text-anchor="middle" font-size="16" font-weight="600" fill="{ink}">{title}</text>'
     )
     for number, line in enumerate(lines):
         out.append(
-            f'<text x="180" y="{y + 43 + 18 * number}" text-anchor="middle" font-size="13" fill="{ink}">{line}</text>'
+            f'<text x="160" y="{y + 43 + 18 * number}" text-anchor="middle" font-size="14" fill="{ink}">{line}</text>'
         )
     return "\n".join(out)
 
 
 def arrow(y: int, label: str, colour: dict[str, str]) -> str:
     return (
-        f'<path d="M180 {y} v22 m-5 -7 l5 7 l5 -7" fill="none" stroke="{colour["ink"]}" stroke-width="1.5"/>\n'
-        f'<text x="192" y="{y + 16}" font-size="12" fill="{colour["soft"]}">{label}</text>'
+        f'<path d="M160 {y} v22 m-5 -7 l5 7 l5 -7" fill="none" stroke="{colour["ink"]}" stroke-width="1.5"/>\n'
+        f'<text x="172" y="{y + 16}" font-size="13" fill="{colour["soft"]}">{label}</text>'
     )
 
 
@@ -108,7 +108,7 @@ def diagram(colour: dict[str, str]) -> str:
             ON_MARK,
             MARK,
         ),
-        arrow(280, "log files and captured files", colour),
+        arrow(280, "logs and files", colour),
         box(
             306,
             92,
@@ -116,7 +116,7 @@ def diagram(colour: dict[str, str]) -> str:
             ("add where it came from,", "group events into attackers,", "raise alerts"),
             *paper,
         ),
-        arrow(402, "a file is picked by its hash", colour),
+        arrow(402, "one file, by its hash", colour),
         box(
             428,
             74,
@@ -139,9 +139,9 @@ def diagram(colour: dict[str, str]) -> str:
         "Captured files are analysed in a lab, and the dashboard shows the result."
     )
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 618" width="360" height="618" '
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 618" width="320" height="618" '
         f'role="img" aria-label="{label}" font-family="{SANS}">\n'
-        f'<rect width="360" height="618" rx="14" fill="{colour["paper"]}"/>\n'
+        f'<rect width="320" height="618" rx="14" fill="{colour["paper"]}"/>\n'
         + "\n".join(parts)
         + "\n</svg>\n"
     )

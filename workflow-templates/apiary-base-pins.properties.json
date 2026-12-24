@@ -1,0 +1,7 @@
+{
+  "name": "APIARY base image pins",
+  "description": "Pushes a branch when a pinned APIARY base image has a newer build with other packages.",
+  "iconName": "octicon package-dependencies",
+  "categories": ["Dockerfile"],
+  "filePatterns": ["platform\\.json$"]
+}

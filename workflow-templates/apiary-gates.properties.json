@@ -1,0 +1,6 @@
+{
+  "name": "APIARY gates",
+  "description": "Secret and attribution checks, linting and 'main is green', from apiary-build. Name the file apiary-gates.yml.",
+  "iconName": "octicon shield-check",
+  "categories": ["Continuous integration"]
+}

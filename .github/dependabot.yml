@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # Moves the pins in .github/workflows. It does not read workflow-templates/.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly, day: monday, time: "04:30", timezone: Europe/Berlin}
+  - package-ecosystem: pip
+    directory: /.github
+    schedule: {interval: weekly, day: monday, time: "04:45", timezone: Europe/Berlin}

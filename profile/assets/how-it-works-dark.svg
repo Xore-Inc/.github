@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 618" width="360" height="618" role="img" aria-label="How APIARY works: a visitor reaches a public server, which passes the connection through a WireGuard tunnel to decoys on your own hardware. What they record is stored and grouped. Captured files are analysed in a lab, and the dashboard shows the result." font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="360" height="618" rx="14" fill="#232327"/>
+<rect x="12" y="12" width="336" height="56" rx="10" fill="#303036" stroke="#74747a"/>
+<text x="180" y="35" text-anchor="middle" font-size="15" font-weight="600" fill="#ecebe6">Visitor on the internet</text>
+<text x="180" y="55" text-anchor="middle" font-size="13" fill="#ecebe6">scans, signs in, sends files</text>
+<path d="M180 72 v22 m-5 -7 l5 7 l5 -7" fill="none" stroke="#ecebe6" stroke-width="1.5"/>
+<text x="192" y="88" font-size="12" fill="#b4b4ae"></text>
+<rect x="12" y="98" width="336" height="74" rx="10" fill="#313137" stroke="#74747a"/>
+<text x="180" y="121" text-anchor="middle" font-size="15" font-weight="600" fill="#ecebe6">Public server</text>
+<text x="180" y="141" text-anchor="middle" font-size="13" fill="#ecebe6">takes the connections and</text>
+<text x="180" y="159" text-anchor="middle" font-size="13" fill="#ecebe6">watches the traffic</text>
+<path d="M180 176 v22 m-5 -7 l5 7 l5 -7" fill="none" stroke="#ecebe6" stroke-width="1.5"/>
+<text x="192" y="192" font-size="12" fill="#b4b4ae">WireGuard tunnel</text>
+<rect x="12" y="202" width="336" height="74" rx="10" fill="#ffe600" stroke="#ffe600"/>
+<text x="180" y="225" text-anchor="middle" font-size="15" font-weight="600" fill="#17171a">Decoys, on your hardware</text>
+<text x="180" y="245" text-anchor="middle" font-size="13" fill="#17171a">answer like real services and</text>
+<text x="180" y="263" text-anchor="middle" font-size="13" fill="#17171a">write down what they receive</text>
+<path d="M180 280 v22 m-5 -7 l5 7 l5 -7" fill="none" stroke="#ecebe6" stroke-width="1.5"/>
+<text x="192" y="296" font-size="12" fill="#b4b4ae">log files and captured files</text>
+<rect x="12" y="306" width="336" height="92" rx="10" fill="#313137" stroke="#74747a"/>
+<text x="180" y="329" text-anchor="middle" font-size="15" font-weight="600" fill="#ecebe6">Store and workers</text>
+<text x="180" y="349" text-anchor="middle" font-size="13" fill="#ecebe6">add where it came from,</text>
+<text x="180" y="367" text-anchor="middle" font-size="13" fill="#ecebe6">group events into attackers,</text>
+<text x="180" y="385" text-anchor="middle" font-size="13" fill="#ecebe6">raise alerts</text>
+<path d="M180 402 v22 m-5 -7 l5 7 l5 -7" fill="none" stroke="#ecebe6" stroke-width="1.5"/>
+<text x="192" y="418" font-size="12" fill="#b4b4ae">a file is picked by its hash</text>
+<rect x="12" y="428" width="336" height="74" rx="10" fill="#313137" stroke="#74747a"/>
+<text x="180" y="451" text-anchor="middle" font-size="15" font-weight="600" fill="#ecebe6">Analysis lab</text>
+<text x="180" y="471" text-anchor="middle" font-size="13" fill="#ecebe6">reads files and runs them in</text>
+<text x="180" y="489" text-anchor="middle" font-size="13" fill="#ecebe6">throwaway virtual machines</text>
+<path d="M180 506 v22 m-5 -7 l5 7 l5 -7" fill="none" stroke="#ecebe6" stroke-width="1.5"/>
+<text x="192" y="522" font-size="12" fill="#b4b4ae">results</text>
+<rect x="12" y="532" width="336" height="74" rx="10" fill="#313137" stroke="#74747a"/>
+<text x="180" y="555" text-anchor="middle" font-size="15" font-weight="600" fill="#ecebe6">Dashboard</text>
+<text x="180" y="575" text-anchor="middle" font-size="13" fill="#ecebe6">you follow each visit</text>
+<text x="180" y="593" text-anchor="middle" font-size="13" fill="#ecebe6">from first line to verdict</text>
+</svg>

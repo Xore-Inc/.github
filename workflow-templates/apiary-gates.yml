@@ -1,0 +1,39 @@
+name: Gates
+
+on:
+  push:
+    branches: [$default-branch]
+  pull_request:
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  gates:
+    uses: Xore-Inc/apiary-build/.github/workflows/reuse-gates.yml@e337a56837af92cc956524cab020d849ec7d48fd
+    permissions:
+      contents: read
+      pull-requests: read
+
+  main-green:
+    if: github.event_name == 'pull_request'
+    uses: Xore-Inc/apiary-build/.github/workflows/reuse-main-green.yml@e337a56837af92cc956524cab020d849ec7d48fd
+    permissions:
+      actions: read
+      contents: read
+    with:
+      workflows: apiary-gates.yml
+
+  # Add the repository's own tests as jobs, and list them in "needs".
+  gate:
+    name: CI gate
+    needs: [gates, main-green]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "gates, main-green: $RESULTS"
+          case " $RESULTS " in *failure* | *cancelled*) exit 1 ;; esac

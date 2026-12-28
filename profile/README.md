@@ -41,6 +41,7 @@ APIARY is under active development, and layout and interfaces still change. It i
 - [What APIARY is](https://github.com/Xore-Inc/APIARY/blob/main/docs/start/overview.md), five minutes
 - [Run one decoy and find its first event](https://github.com/Xore-Inc/APIARY/blob/main/docs/start/quick-start.md), on a test machine you can throw away
 - [Deploying the whole system](https://github.com/Xore-Inc/APIARY/blob/main/docs/CGNAT-DEPLOYMENT.md): a machine at home, a server outside and a tunnel between them
+- [How to open an issue](https://github.com/Xore-Inc/.github/blob/main/HOW-TO-OPEN-AN-ISSUE.md): a fault, an idea or a question
 - [Contributing](https://github.com/Xore-Inc/.github/blob/main/CONTRIBUTING.md) and [getting help](https://github.com/Xore-Inc/.github/blob/main/SUPPORT.md)
 
 ## Report a security problem

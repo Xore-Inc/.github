@@ -1,4 +1,4 @@
-<!-- This repository is public: no real credentials, private addresses, captures or samples. -->
+<!-- For the team. This repository is public: no real credentials, private addresses, captures or samples. -->
 
 ## What and why
 

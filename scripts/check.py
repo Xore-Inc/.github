@@ -78,6 +78,31 @@ def forms() -> list[str]:
     return problems
 
 
+def notice() -> list[str]:
+    """Every issue form shows the notice of the page, word for word, with a required box."""
+    page = (ROOT / "HOW-TO-OPEN-AN-ISSUE.md").read_text()
+    part = page.partition("## What happens with what you send us")[2]
+    wanted = [line for line in part.splitlines() if line.startswith("- ")]
+    box = [{"label": "I have read this and agree", "required": True}]
+    folder = ROOT / ".github" / "ISSUE_TEMPLATE"
+    problems = [] if wanted else ["HOW-TO-OPEN-AN-ISSUE.md: the notice is missing"]
+    if yaml.safe_load((folder / "config.yml").read_text())["blank_issues_enabled"]:
+        problems.append("config.yml: blank issues would skip the notice")
+    for path in folder.glob("*.yml"):
+        if path.name == "config.yml":
+            continue
+        body = yaml.safe_load(path.read_text())["body"]
+        shown = [
+            field["attributes"]
+            for field in body
+            if field["type"] == "checkboxes"
+            and field["attributes"].get("options") == box
+        ]
+        if not shown or shown[0].get("description", "").split("\n")[:-1] != wanted:
+            problems.append(f"{path.name}: not the notice of the page with its box")
+    return problems
+
+
 def templates() -> list[str]:
     problems = []
     folder = ROOT / "workflow-templates"
@@ -175,6 +200,7 @@ def pictures() -> list[str]:
 def main() -> int:
     problems = [
         *forms(),
+        *notice(),
         *templates(),
         *pictures(),
         *links("--offline" in sys.argv[1:]),

@@ -1,12 +1,12 @@
 # Contributing
 
-APIARY is looked after by a small team. Issues are welcome: bugs, questions, ideas. There is no promised answer time.
+APIARY is looked after by a small team. Issues are welcome: bugs, questions, ideas. There is no promised answer time. [How to open an issue](https://github.com/Xore-Inc/.github/blob/main/HOW-TO-OPEN-AN-ISSUE.md) says which repository to use and what to write.
 
-## Before you write code
+## Only the team opens pull requests
 
-Open an issue first and wait for a word from a maintainer. A change from outside is not merged without that, however good it is, so please don't spend an evening on one before we have said yes.
+We want to be able to publish APIARY under our licences, in free and paid versions. For that we have to be sure who holds the rights to every line of code, so pull requests are limited to the team. We write the fixes ourselves. What you find still helps a lot: put the cause, a link to the lines in our code or a proposed fix into an issue.
 
-## When you do
+## Rules for the team
 
 - Read the README of the repository you are changing; it says how to test it.
 - Keep a change to one thing, and add or adjust a test for it.

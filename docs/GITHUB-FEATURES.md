@@ -8,7 +8,7 @@ The organization is on the Free plan. "Used" means it is in this repository or a
 |---|---|
 | Public profile (`profile/README.md`) | used |
 | Default contributing guide, security policy, support, code of conduct | used; a repository's own file wins |
-| Default issue forms, `config.yml`, pull request template | used; a repository with its own issue templates gets none of the default ones |
+| Default issue forms, `config.yml`, pull request template | used; a repository with its own issue templates gets none of the default ones. Blank issues are off for people without write access; the API still takes them |
 | Form for private vulnerability reports | used |
 | Starter workflows (`workflow-templates/`) | used: gates and base image pins |
 | Reusable workflows | used, but kept in [apiary-build](https://github.com/Xore-Inc/apiary-build), not copied here |
@@ -62,10 +62,10 @@ A social preview picture (PNG, JPG or GIF under 1 MB, best 1280 by 640) can be u
 |---|---|
 | Security policy (every repository except this one) | yes for `APIARY`, `apiary-dashboard`, `apiary-sensors`, `apiary-analysis`, `apiary-sandbox`, `apiary-build`: keep. `apiary-backend` and `auth-backend` could use the default |
 | Contributing guide (`APIARY`) | yes, merge and style rules: keep |
-| Issue forms (`APIARY`, `apiary-backend`, `apiary-sensors`, `apiary-analysis`, `apiary-build`) | `APIARY` and `apiary-build` name their own parts: keep. The others could be checked for what is theirs before removal |
+| Issue forms (no public repository) | keep none: a repository with its own forms loses the notice and its box |
 | Pull request template (`APIARY`, `apiary-backend`, `apiary-sensors`, `apiary-analysis`, `apiary-build`) | they carry the merge checklist: keep |
 
-`apiary-dashboard`, `apiary-sandbox` and `auth-backend` have no issue forms or pull request template and take the defaults.
+All public repositories take the default issue forms. `apiary-dashboard`, `apiary-sandbox` and `auth-backend` take the default pull request template too.
 
 ## Sources
 

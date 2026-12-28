@@ -3,6 +3,14 @@ description: Something missing or awkward
 labels: ["enhancement"]
 type: Feature
 body:
+  - type: markdown
+    attributes:
+      value: |
+        First read [How to open an issue](https://github.com/Xore-Inc/.github/blob/main/HOW-TO-OPEN-AN-ISSUE.md). It is short.
+
+        This repository is public. Remove passwords, tokens, your own addresses and domains before you paste. No captured data, no malware and no links to it.
+
+        A security problem does not belong here, and a way to recognise a decoy is one: see the [security policy](https://github.com/Xore-Inc/.github/blob/main/SECURITY.md).
   - type: textarea
     id: problem
     attributes:
@@ -14,9 +22,16 @@ body:
     id: proposal
     attributes:
       label: Proposal
+      description: In words or as a short piece of code. Links to lines in our source code are welcome.
   - type: checkboxes
-    id: outside
+    id: terms
     attributes:
-      label: Before you build it
+      label: What happens with what you send us
+      description: |
+        - We may use what you write in an issue, ideas and code included, in APIARY, in the free version and in paid ones. We may change it and publish it under our licences.
+        - There is no payment for it.
+        - Send only what is yours to give: no code copied from other projects or from an employer. If something comes from somewhere else, don't paste it: link to it and name its licence.
+        - If you don't want that, describe only the fault, without a proposed fix.
       options:
-        - label: I will wait for a maintainer's yes before I write code.
+        - label: I have read this and agree
+          required: true
